@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06080e" />
+  <title>Beyblade AI Arena</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2M12 2v2M17 20v2M17 2v2M2 12h2M2 17h2M2 7h2M20 12h2M20 17h2M20 7h2M7 20v2M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+    <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><path d="M16.247 7.761a6 6 0 0 1 0 8.478M19.075 4.933a10 10 0 0 1 0 14.134M4.925 19.067a10 10 0 0 1 0-14.134M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></symbol>
+    <symbol id="i-swords" viewBox="0 0 24 24"><path d="m13 19 6-6M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5M14.828 6.172l2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586M16 16l4 4M19 21l2-2M5 14l4 4M5 21l-2-2M7.5 16.5 4 20"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+    <symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49M14.084 14.158a3 3 0 0 1-4.242-4.242M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143M2 2l20 20"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34M4 6h.01M2.29 9.62a10 10 0 1 0 19.02-1.27M16.24 7.76a6 6 0 1 0-8.01 8.91M12 18h.01M17.99 11.66a6 6 0 0 1-2.22 5.01"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></symbol>
+    <symbol id="i-scan-line" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+    <symbol id="i-circle-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="12" r="10"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.5" opacity=".4"/>
+            <circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="1.5" opacity=".75"/>
+            <circle cx="24" cy="24" r="5" fill="currentColor"/>
+            <path d="M24 3v10M24 35v10M3 24h10M35 24h10M9.2 9.2l7 7M31.8 31.8l7 7M38.8 9.2l-7 7M16.2 31.8l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>Beyblade AI Arena</h1>
+          <p class="subtitle">Autonomous pathfinding combat stadium</p>
+        </div>
+      </div>
+
+      <div class="match-readout" aria-label="Match status">
+        <span class="live-pill" id="livePill"><span class="dot"></span> Live</span>
+        <div class="readout-cell">
+          <span class="readout-label">Mode</span>
+          <span class="readout-value" id="modeLabel">3-Way</span>
+        </div>
+        <div class="readout-cell">
+          <span class="readout-label">Clock</span>
+          <span class="readout-value mono" id="matchClock">00:00</span>
+        </div>
+        <div class="readout-cell">
+          <span class="readout-label">Alive</span>
+          <span class="readout-value mono" id="aliveCount">3/3</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="toggleDebugBtn" class="btn btn-ghost active" title="Toggle AI path overlay (V)">
+          <svg class="icon"><use href="#i-eye" /></svg>
+          <span>Paths</span>
+        </button>
+        <button id="restartBtn" class="btn btn-ghost" title="Restart match">
+          <svg class="icon"><use href="#i-rotate-ccw" /></svg>
+          <span>Restart</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="loadout-bar" aria-label="Match loadout">
+      <div class="loadout-title">
+        <svg class="icon"><use href="#i-cpu" /></svg>
+        <span>Matchup</span>
+      </div>
+
+      <label class="field">
+        <span>Opponents</span>
+        <div class="select-wrap">
+          <select id="opponentCount">
+            <option value="1">1 (1v1)</option>
+            <option value="2" selected>2 (3-Way)</option>
+            <option value="3">3 (4-Way)</option>
+          </select>
+          <svg class="icon"><use href="#i-chevron-right" /></svg>
+        </div>
+      </label>
+
+      <label class="field">
+        <span>AI 1</span>
+        <div class="select-wrap">
+          <select id="ai1Algo">
+            <option value="astar" selected>A* Search</option>
+            <option value="ao_star">AO* + A*</option>
+            <option value="hill">Hill Climb</option>
+            <option value="dijkstra">Dijkstra</option>
+            <option value="bellman_ford">Bellman-Ford</option>
+            <option value="bfs">BFS</option>
+          </select>
+          <svg class="icon"><use href="#i-chevron-right" /></svg>
+        </div>
+      </label>
+
+      <label class="field" id="ai2Group">
+        <span>AI 2</span>
+        <div class="select-wrap">
+          <select id="ai2Algo">
+            <option value="astar">A* Search</option>
+            <option value="ao_star">AO* + A*</option>
+            <option value="hill" selected>Hill Climb</option>
+            <option value="dijkstra">Dijkstra</option>
+            <option value="bellman_ford">Bellman-Ford</option>
+            <option value="bfs">BFS</option>
+          </select>
+          <svg class="icon"><use href="#i-chevron-right" /></svg>
+        </div>
+      </label>
+
+      <label class="field" id="ai3Group">
+        <span>AI 3</span>
+        <div class="select-wrap">
+          <select id="ai3Algo">
+            <option value="astar">A* Search</option>
+            <option value="ao_star" selected>AO* + A*</option>
+            <option value="hill">Hill Climb</option>
+            <option value="dijkstra">Dijkstra</option>
+            <option value="bellman_ford">Bellman-Ford</option>
+            <option value="bfs">BFS</option>
+          </select>
+          <svg class="icon"><use href="#i-chevron-right" /></svg>
+        </div>
+      </label>
+    </section>
+
+    <main class="workspace">
+      <section class="arena-stage" aria-label="Combat stadium">
+        <div class="arena-bezel">
+          <canvas id="arenaCanvas" width="760" height="760"></canvas>
+
+          <div class="joystick-zone" id="joystickZone" aria-label="Virtual Joystick">
+            <div class="joystick-base" id="joystickBase">
+              <div class="joystick-knob" id="joystickKnob"></div>
+            </div>
+            <span class="joystick-hint">Steer</span>
+          </div>
+
+          <button class="dash-btn" id="dashBtn" aria-label="Dash">
+            <svg class="icon"><use href="#i-zap" /></svg>
+            <span>Dash</span>
+          </button>
+
+          <div class="match-overlay hidden" id="matchOverlay">
+            <div class="match-card">
+              <span class="match-tag"><svg class="icon"><use href="#i-trophy" /></svg> Match result</span>
+              <h2 id="winnerTitle">Victory!</h2>
+              <p id="winnerReason">Last Beyblade spinning in the stadium.</p>
+              <div class="result-stats">
+                <div><span>Time</span><strong id="resultTime">00:00</strong></div>
+                <div><span>Durability</span><strong id="resultDur">100%</strong></div>
+                <div><span>KO Type</span><strong id="resultKO">—</strong></div>
+              </div>
+              <button id="playAgainBtn" class="btn btn-signal">
+                <svg class="icon"><use href="#i-rotate-ccw" /></svg>
+                Rematch
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-foot">
+          <span class="control-chip"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
+          <span class="control-chip"><kbd>Space</kbd> Dash</span>
+          <span class="control-chip"><kbd>V</kbd> Toggle paths</span>
+          <span class="control-chip accent"><svg class="icon"><use href="#i-crosshair" /></svg> Rim edge = Ring-out KO</span>
+        </div>
+      </section>
+
+      <aside class="telemetry-rail" aria-label="Match telemetry">
+        <section class="rail-section panel-combatants">
+          <div class="panel-head">
+            <div class="panel-head-title">
+              <svg class="icon"><use href="#i-shield" /></svg>
+              <h2>Combatants</h2>
+            </div>
+            <span class="panel-badge" id="aliveBadge">3 alive</span>
+          </div>
+          <div id="spinBars" class="combatant-list"></div>
+
+          <div class="dash-meter" id="dashMeter">
+            <div class="dash-meter-head">
+              <span class="dash-label"><svg class="icon"><use href="#i-zap" /></svg> Dash charge</span>
+              <span id="dashStatus" class="dash-status ready">READY</span>
+            </div>
+            <div class="dash-track">
+              <div class="dash-fill" id="dashFill" style="width: 100%"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="rail-section panel-ai">
+          <div class="panel-head">
+            <div class="panel-head-title">
+              <svg class="icon"><use href="#i-cpu" /></svg>
+              <h2>AI pathfinding</h2>
+            </div>
+            <span class="panel-badge live">12 Hz</span>
+          </div>
+          <div id="aiTelemetry" class="telemetry-list"></div>
+        </section>
+
+        <section class="rail-section panel-legend">
+          <div class="panel-head">
+            <div class="panel-head-title">
+              <svg class="icon"><use href="#i-flag" /></svg>
+              <h2>Field intel</h2>
+            </div>
+          </div>
+          <dl class="spec-list">
+            <div><dt><span class="swatch rough"></span> Rough</dt><dd>Amber zones sap speed and raise path cost</dd></div>
+            <div><dt><span class="swatch orb"></span> Orbs</dt><dd>Cyan pickups restore +25 durability</dd></div>
+            <div><dt><span class="swatch rpm"></span> Spin RPM</dt><dd>Fast orbits build up to 1.75&times; knockback</dd></div>
+            <div><dt><span class="swatch burst"></span> Burst</dt><dd>Zero durability on clash triggers a KO</dd></div>
+          </dl>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <span>Beyblade AI Arena</span>
+      <span class="footer-credit">Stadium photo: A.Savin (Wikimedia Commons, FAL) &middot; Textures: transparenttextures.com &middot; Icons: Lucide</span>
+    </footer>
+  </div>
+
+  <div class="launch-screen" id="launchScreen">
+    <div class="launch-bg" aria-hidden="true"></div>
+    <div class="launch-vignette" aria-hidden="true"></div>
+
+    <div class="launch-content">
+      <div class="launch-logo">
+        <span class="launch-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="1.5" opacity=".4"/>
+            <circle cx="32" cy="32" r="20" stroke="currentColor" stroke-width="2" opacity=".85"/>
+            <circle cx="32" cy="32" r="7" fill="currentColor"/>
+            <path d="M32 3v14M32 47v14M3 32h14M47 32h14M11.5 11.5l10 10M42.5 42.5l10 10M52.5 11.5l-10 10M21.5 42.5l-10 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <h1>Beyblade<span>AI Arena</span></h1>
+      </div>
+
+      <p class="launch-sub">Outspin autonomous search-and-optimization rivals in a high-speed stadium bowl. Build orbital momentum, dodge rough zones, and force ring-outs.</p>
+
+      <div class="launch-matchup" id="launchMatchup"></div>
+
+      <div class="launch-actions">
+        <button class="btn btn-launch" id="launchBtn">
+          <svg class="icon"><use href="#i-play" /></svg>
+          Launch match
+        </button>
+        <div class="launch-hints">
+          <span><kbd>WASD</kbd> Move</span>
+          <span><kbd>Space</kbd> Dash</span>
+          <span><kbd>V</kbd> Paths</span>
+        </div>
+      </div>
+
+      <p class="launch-credit">Stadium photo: A.Savin (Wikimedia Commons, FAL) &middot; Textures: transparenttextures.com &middot; Icons: Lucide</p>
+    </div>
+  </div>
+
+  <div class="arena-events" id="arenaEvents" aria-live="polite"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
